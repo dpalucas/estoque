@@ -1,0 +1,128 @@
+<html>
+  <head>
+    <title>Inventario</title>
+  </head>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      background-color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    h1 { text-align: center; }
+
+    .cardContainers {
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      gap: 24px;
+    }
+
+    .card {
+      width: 180px;
+      padding: 16px 20px;
+      gap: 16px;
+      border: 1px solid #e2e8ef;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #ffffff;
+    }
+
+    #tituloTotal {
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #64748b;
+    }
+
+    #qtdTotal {
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .card.total {
+      border-left: 6px solid cyan;
+    }
+
+    .containerTable {
+      width: 950px;
+      height: 750px;
+      border: 1px solid black;
+      border-radius: 20px;
+      overflow: auto;
+      scrollbar-width: none;
+      transition: top 5s;
+    }
+  
+    table { width: 100%; border-collapse: collapse; }
+    thead th { position: sticky; top: 0;  background-color: #475569; }
+    tbody tr:hover { background-color: #f8fafc }
+    th { height: 50px;
+      text-align: left;
+      padding: 14px 22px;      
+      font-weight: 700;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+    td { height: 30px; text-align: left; padding: 14px 22px; font-weight: 700; font-size: 15px; vertical-align: middle}
+    
+    input {
+transition: all 0.15s;
+cursor: pointer;
+font-size: 0.75rem;
+width: 100px; height: 25px; padding: 16px 10px; border-radius: 16px; border: 1px solid; text-align: center }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {display: none}
+  </style>
+
+  <body>
+    <h1>Inventário de Estoque</h1>
+
+    <main class="container">
+      <div class="cardContainers">
+        <div class="card total">        
+          <strong id="tituloTotal">TOTAL DE ITENS</strong>
+          <span id="qtdTotal">0</span>
+        </div>
+      </div>
+
+      <div class="containerTable">
+        <table>
+          <thead>
+            <tr>
+              <th>Codigo</th>
+              <th>Produto</th>
+              <th>Sistema</th>
+              <th>Físico</th>
+              <th>Diferença</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="tabelaP">
+
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </body>
+
+<script src="pDB.js"></script>
+<script src="app.js"></script>
+
+</html>
